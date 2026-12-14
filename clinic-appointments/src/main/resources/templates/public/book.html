@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{layout/base :: layout(~{::title}, ~{::section})}">
+<title th:text="${clinic.name} + ' — Book'">Book</title>
+<section>
+  <div class="hero">
+    <h1 th:text="${clinic.name}">Clinic</h1>
+    <p class="muted" th:text="${clinic.address}">Address</p>
+  </div>
+
+  <div class="grid grid-2">
+    <div class="card">
+      <h2>1. Choose doctor & day</h2>
+      <form method="get" th:action="@{'/book/' + ${clinic.slug}}">
+        <label>Department</label>
+        <select name="departmentId" onchange="this.form.submit()">
+          <option value="">All departments</option>
+          <option th:each="d : ${departments}" th:value="${d.id}" th:text="${d.name}"
+                  th:selected="${departmentId == d.id}"></option>
+        </select>
+        <label>Doctor</label>
+        <select name="doctorId" onchange="this.form.submit()" required>
+          <option value="">Select doctor</option>
+          <option th:each="doc : ${doctors}" th:value="${doc.id}"
+                  th:text="${doc.fullName + ' — ' + doc.specialization}"
+                  th:selected="${doctorId == doc.id}"></option>
+        </select>
+        <label>Date</label>
+        <input type="date" name="date" th:value="${date}" onchange="this.form.submit()">
+      </form>
+
+      <div th:if="${doctorId != null}">
+        <h2 style="margin-top:1.25rem;">2. Available slots</h2>
+        <p th:if="${#lists.isEmpty(slots)}" class="muted">No open slots for this day.</p>
+        <form th:if="${!#lists.isEmpty(slots)}" th:action="@{'/book/' + ${clinic.slug}}" th:object="${bookingForm}" method="post">
+          <input type="hidden" th:name="${_csrf.parameterName}" th:value="${_csrf.token}"/>
+          <input type="hidden" th:field="*{doctorId}">
+          <div class="slots">
+            <label class="slot" th:each="slot : ${slots}">
+              <input type="radio" th:field="*{startAt}" th:value="${slot}" required>
+              <span th:text="${#temporals.format(slot, 'HH:mm')}">09:00</span>
+            </label>
+          </div>
+          <label>Patient name</label>
+          <input th:field="*{patientName}" required>
+          <label>Phone</label>
+          <input th:field="*{phone}" required placeholder="9876543210">
+          <label>Email (optional, for reminders)</label>
+          <input th:field="*{email}" type="email">
+          <label>Reason</label>
+          <input th:field="*{reason}">
+          <div style="margin-top:1rem;">
+            <button type="submit">Confirm booking</button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>How it works</h2>
+      <p class="muted">Slots are locked in the database when booked, so two people cannot take the same doctor time. Arrive a few minutes early on the day of your visit.</p>
+    </div>
+  </div>
+</section>
+</html>

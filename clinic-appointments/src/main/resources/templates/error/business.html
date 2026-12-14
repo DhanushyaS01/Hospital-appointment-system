@@ -1,0 +1,12 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{layout/base :: layout(~{::title}, ~{::section})}">
+<title>Something went wrong</title>
+<section>
+  <div class="card">
+    <h1>Couldn’t complete that</h1>
+    <p th:text="${message}">Error</p>
+    <p><a class="btn" th:href="@{/}">Back home</a></p>
+  </div>
+</section>
+</html>

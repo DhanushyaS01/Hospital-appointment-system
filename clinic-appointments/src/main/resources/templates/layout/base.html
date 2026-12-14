@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security" th:fragment="layout(title, content)">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title th:replace="${title}">ClinicOps</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" th:href="@{/css/app.css}">
+</head>
+<body>
+<div class="wrap">
+  <div class="topbar">
+    <div class="brand"><a th:href="@{/}">ClinicOps</a></div>
+    <div class="nav">
+      <a th:href="@{/}">Home</a>
+      <a sec:authorize="hasAnyRole('ADMIN','RECEPTION')" th:href="@{/reception}">Reception</a>
+      <a sec:authorize="hasAnyRole('ADMIN','DOCTOR')" th:href="@{/doctor}">Doctor</a>
+      <a sec:authorize="hasRole('ADMIN')" th:href="@{/admin}">Admin</a>
+      <a sec:authorize="!isAuthenticated()" th:href="@{/login}">Staff login</a>
+      <form sec:authorize="isAuthenticated()" th:action="@{/logout}" method="post" style="display:inline;">
+        <button class="btn-secondary btn-small" type="submit">Logout</button>
+      </form>
+    </div>
+  </div>
+  <div th:if="${success}" class="flash flash-ok" th:text="${success}">ok</div>
+  <div th:if="${error}" class="flash flash-err" th:text="${error}">err</div>
+  <div th:replace="${content}"></div>
+</div>
+</body>
+</html>

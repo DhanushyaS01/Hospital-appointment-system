@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{layout/base :: layout(~{::title}, ~{::section})}">
+<title>Admin</title>
+<section>
+  <div class="hero">
+    <h1 th:text="${clinic.name}">Clinic</h1>
+    <p class="muted">Public booking link:
+      <a th:href="${bookingLink}" th:text="${bookingLink}">/book/slug</a>
+    </p>
+  </div>
+
+  <div class="grid grid-3" style="margin-bottom:1rem;">
+    <div class="card">
+      <div class="muted">Total today</div>
+      <div class="stat" th:text="${summary.total}">0</div>
+    </div>
+    <div class="card">
+      <div class="muted">Completed</div>
+      <div class="stat" th:text="${summary.completed}">0</div>
+    </div>
+    <div class="card">
+      <div class="muted">No-show rate</div>
+      <div class="stat" th:text="${#numbers.formatDecimal(summary.noShowRate, 1, 1)} + '%'">0%</div>
+    </div>
+  </div>
+
+  <div class="grid grid-2">
+    <div class="card">
+      <h2>Add department</h2>
+      <form th:action="@{/admin/departments}" method="post">
+        <input type="hidden" th:name="${_csrf.parameterName}" th:value="${_csrf.token}"/>
+        <label>Name</label>
+        <input name="name" required>
+        <div style="margin-top:1rem;"><button type="submit">Add</button></div>
+      </form>
+      <ul>
+        <li th:each="d : ${departments}" th:text="${d.name}">Dept</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h2>Add doctor</h2>
+      <form th:action="@{/admin/doctors}" method="post">
+        <input type="hidden" th:name="${_csrf.parameterName}" th:value="${_csrf.token}"/>
+        <label>Full name</label>
+        <input name="fullName" required>
+        <label>Department</label>
+        <select name="departmentId" required>
+          <option th:each="d : ${departments}" th:value="${d.id}" th:text="${d.name}"></option>
+        </select>
+        <label>Specialization</label>
+        <input name="specialization">
+        <label>Slot minutes</label>
+        <input type="number" name="slotMinutes" value="20" min="5" max="120">
+        <div style="margin-top:1rem;"><button type="submit">Add doctor</button></div>
+      </form>
+      <ul>
+        <li th:each="doc : ${doctors}" style="margin:0.5rem 0;display:flex;justify-content:space-between;gap:0.75rem;align-items:center;">
+          <span th:text="${doc.fullName + ' (' + doc.slotMinutes + ' min)'}">Doctor</span>
+          <a class="btn-small btn-secondary" th:href="@{'/admin/doctors/' + ${doc.id} + '/schedule'}">Availability</a>
+        </li>
+      </ul>
+    </div>
+  </div>
+</section>
+</html>
+

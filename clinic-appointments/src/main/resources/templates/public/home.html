@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{layout/base :: layout(~{::title}, ~{::section})}">
+<title>ClinicOps — Appointment Ops</title>
+<section>
+  <div class="hero">
+    <h1>Clinic appointment ops</h1>
+    <p class="muted">Book doctor slots without WhatsApp chaos. Reception runs the day board. Doctors see who’s next.</p>
+  </div>
+  <div class="card">
+    <h2>Book a visit</h2>
+    <p class="muted">Choose a clinic to open the public booking page.</p>
+    <div class="grid" style="margin-top:1rem;">
+      <div th:each="c : ${clinics}" style="display:flex;justify-content:space-between;align-items:center;gap:1rem;padding:0.75rem 0;border-bottom:1px solid var(--line);">
+        <div>
+          <strong th:text="${c.name}">Clinic</strong>
+          <div class="muted" th:text="${c.address}">Address</div>
+        </div>
+        <a class="btn" th:href="@{'/book/' + ${c.slug}}">Book</a>
+      </div>
+      <p th:if="${#lists.isEmpty(clinics)}" class="muted">No clinics seeded yet. Start the app once to load demo data.</p>
+    </div>
+  </div>
+</section>
+</html>

@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{layout/base :: layout(~{::title}, ~{::section})}">
+<title>Staff login</title>
+<section>
+  <div class="card" style="max-width:420px;margin:2rem auto;">
+    <h1>Staff login</h1>
+    <p class="muted">Demo: admin@carefirst.local / password</p>
+    <div th:if="${param.error}" class="flash flash-err">Invalid email or password</div>
+    <div th:if="${param.logout}" class="flash flash-ok">Logged out</div>
+    <form th:action="@{/login}" method="post">
+      <input type="hidden" th:name="${_csrf.parameterName}" th:value="${_csrf.token}"/>
+      <label>Email</label>
+      <input type="email" name="username" required autofocus>
+      <label>Password</label>
+      <input type="password" name="password" required>
+      <div style="margin-top:1rem;">
+        <button type="submit">Sign in</button>
+      </div>
+    </form>
+  </div>
+</section>
+</html>
